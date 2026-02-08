@@ -1,0 +1,740 @@
+.Home {
+  min-height: 100vh;
+  padding: 20px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    @media (max-width: 768px) {
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+  }
+
+  .title {
+    font-size: 2rem;
+    color: #667eea;
+    margin: 0 0 16px 0;
+    text-align: center;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  .station {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #764ba2;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  .letters {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #667eea;
+    letter-spacing: 2px;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  .station {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    @media (max-width: 768px) {
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 16px;
+    }
+  }
+
+  .stationTitle {
+    font-size: 1.8rem;
+    color: #764ba2;
+    margin: 0 0 16px 0;
+    text-align: center;
+
+    @media (max-width: 768px) {
+      font-size: 1.4rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.2rem;
+    }
+  }
+
+  .instruction {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  // Станция 1: Drag & Drop
+  .dragDropContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  .desires {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .desireItem {
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .desireLabel {
+    font-weight: 600;
+    color: #764ba2;
+    margin-bottom: 8px;
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .dropZone {
+    padding: 16px;
+    border: 2px dashed #667eea;
+    border-radius: 8px;
+    background: #f8f9ff;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #764ba2;
+      background: #f0f2ff;
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px;
+      min-height: 44px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .seaStates {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .subtitle {
+    font-weight: 600;
+    color: #764ba2;
+    margin-bottom: 8px;
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .seaState {
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.2s ease;
+    font-weight: 500;
+
+    &:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+  }
+
+  // Станция 2: Лесенка
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .ladderItem {
+    display: grid;
+    grid-template-columns: 40px 1fr 80px;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    background: #f8f9ff;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 32px 1fr 70px;
+      padding: 12px;
+    }
+
+    @media (max-width: 480px) {
+      gap: 8px;
+      padding: 10px;
+    }
+  }
+
+  .ladderNumber {
+    width: 40px;
+    height: 40px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+
+    @media (max-width: 768px) {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
+  }
+
+  .ladderText {
+    font-weight: 500;
+    color: #333;
+
+    @media (max-width: 480px) {
+      font-size: 0.85rem;
+    }
+  }
+
+  .ladderControls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .arrowBtn {
+    width: 36px;
+    height: 36px;
+    background: #764ba2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #667eea;
+      transform: scale(1.1);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .discussion {
+    background: #fff8e1;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border-left: 4px solid #ffc107;
+
+    @media (max-width: 480px) {
+      padding: 12px;
+    }
+  }
+
+  .question {
+    margin: 0;
+    color: #f57c00;
+    font-weight: 500;
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  // Станция 3: Карточки
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: #f8f9ff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #667eea;
+
+    @media (max-width: 480px) {
+      padding: 16px;
+    }
+  }
+
+  .cardText {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0 0 16px 0;
+    font-weight: 500;
+
+    @media (max-width: 480px) {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+  }
+
+  .cardOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @media (max-width: 480px) {
+      gap: 8px;
+    }
+  }
+
+  .optionBtn {
+    padding: 10px 20px;
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    color: #667eea;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
+
+    &:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    &.selected {
+      background: #667eea;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      min-width: 100px;
+      padding: 10px 16px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      min-width: 90px;
+    }
+  }
+
+  // Станция 4: Суд
+  .court {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .courtSide {
+    border: 2px solid #667eea;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .courtTitle {
+    background: #667eea;
+    color: white;
+    padding: 16px;
+    margin: 0;
+    text-align: center;
+    font-size: 1.2rem;
+
+    @media (max-width: 480px) {
+      padding: 12px;
+      font-size: 1rem;
+    }
+  }
+
+  .courtZone {
+    padding: 16px;
+    min-height: 150px;
+    background: #f8f9ff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media (max-width: 480px) {
+      padding: 12px;
+      min-height: 120px;
+    }
+  }
+
+  .argument {
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #764ba2;
+    font-weight: 500;
+
+    @media (max-width: 480px) {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .emptyZone {
+    color: #999;
+    text-align: center;
+    margin: auto;
+    font-style: italic;
+
+    @media (max-width: 480px) {
+      font-size: 0.85rem;
+    }
+  }
+
+  .argumentsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .argumentButtons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    @media (max-width: 480px) {
+      gap: 6px;
+    }
+  }
+
+  .argumentBtn {
+    flex: 1;
+    padding: 14px 16px;
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+
+    &.inAccusation {
+      background: #ffebee;
+      border-color: #f44336;
+      opacity: 0.6;
+    }
+
+    &.inDefense {
+      background: #e8f5e9;
+      border-color: #4caf50;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 480px) {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .argBtnGroup {
+    display: flex;
+    gap: 6px;
+
+    @media (max-width: 480px) {
+      gap: 4px;
+    }
+  }
+
+  .smallBtn {
+    width: 44px;
+    height: 44px;
+    background: #764ba2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: #667eea;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      width: 40px;
+      height: 40px;
+    }
+
+    @media (max-width: 480px) {
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+    }
+  }
+
+  // Станция 5: Финальный ответ
+  .finalAnswer {
+    margin-bottom: 24px;
+  }
+
+  .label {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #764ba2;
+    margin-bottom: 12px;
+
+    @media (max-width: 480px) {
+      font-size: 1rem;
+    }
+  }
+
+  .textarea {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #764ba2;
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+  }
+
+  // Финал
+  .final {
+    text-align: center;
+    padding: 40px 20px;
+
+    @media (max-width: 480px) {
+      padding: 24px 12px;
+    }
+  }
+
+  .fishImage {
+    font-size: 6rem;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+
+    @media (max-width: 768px) {
+      font-size: 4rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .finalTitle {
+    font-size: 2rem;
+    color: #667eea;
+    margin: 0 0 16px 0;
+
+    @media (max-width: 768px) {
+      font-size: 1.6rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.3rem;
+    }
+  }
+
+  .finalMessage {
+    font-size: 1.3rem;
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 32px;
+    line-height: 1.6;
+
+    @media (max-width: 768px) {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+  }
+
+  .collectedWord {
+    margin-bottom: 32px;
+
+    p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 8px;
+
+      @media (max-width: 480px) {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  .word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #667eea;
+    letter-spacing: 4px;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+  }
+
+  // Кнопка
+  .btn {
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 0 auto;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      padding: 14px 32px;
+      font-size: 1rem;
+      max-width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px 24px;
+      font-size: 0.95rem;
+    }
+  }
+}
