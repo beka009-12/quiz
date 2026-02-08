@@ -5,6 +5,7 @@ const Home: FC = () => {
   const [currentStation, setCurrentStation] = useState(0);
   const [collectedLetters, setCollectedLetters] = useState<string[]>([]);
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
+  const [selectedSeaState, setSelectedSeaState] = useState<string | null>(null);
 
   // Станция 1: Море волнуется
   const [station1Answers, setStation1Answers] = useState<
@@ -152,6 +153,19 @@ const Home: FC = () => {
     }
   };
 
+  // Обработка для touch-устройств (клик/тап)
+  const handleSeaStateClick = (state: string) => {
+    setSelectedSeaState(state);
+  };
+
+  const handleDesireClick = (desire: string) => {
+    if (selectedSeaState) {
+      setStation1Answers({ ...station1Answers, [desire]: selectedSeaState });
+      setSelectedSeaState(null);
+    }
+  };
+
+  // Обработка для desktop (drag & drop)
   const handleDragStart = (item: string) => {
     setDraggedItem(item);
   };
@@ -201,7 +215,7 @@ const Home: FC = () => {
           <div className={scss.header}>
             <h1 className={scss.title}>🐠 Квест: Сказка о золотой рыбке</h1>
             <div className={scss.progress}>
-              <span className={scss.station}>
+              <span className={scss.stationNum}>
                 Станция {currentStation + 1} из 6
               </span>
               <div className={scss.letters}>
@@ -215,21 +229,29 @@ const Home: FC = () => {
             <div className={scss.station}>
               <h2 className={scss.stationTitle}>Станция 1: «Море волнуется»</h2>
               <p className={scss.instruction}>
-                Соотнесите состояние моря с желаниями старухи
+                {selectedSeaState
+                  ? "Теперь нажмите на желание, к которому хотите применить это состояние"
+                  : "Сначала выберите состояние моря, затем желание старухи"}
               </p>
 
               <div className={scss.dragDropContainer}>
                 <div className={scss.desires}>
+                  <p className={scss.subtitle}>Желания старухи:</p>
                   {Object.keys(station1Answers).map((desire) => (
                     <div
                       key={desire}
                       className={scss.desireItem}
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={() => handleDrop1(desire)}
+                      onClick={() => handleDesireClick(desire)}
                     >
                       <div className={scss.desireLabel}>{desire}</div>
-                      <div className={scss.dropZone}>
-                        {station1Answers[desire] || "Перетащите сюда"}
+                      <div
+                        className={`${scss.dropZone} ${
+                          station1Answers[desire] ? scss.filled : ""
+                        }`}
+                      >
+                        {station1Answers[desire] || "Нажмите здесь"}
                       </div>
                     </div>
                   ))}
@@ -240,15 +262,34 @@ const Home: FC = () => {
                   {seaStates.map((state) => (
                     <div
                       key={state}
-                      className={scss.seaState}
+                      className={`${scss.seaState} ${
+                        selectedSeaState === state ? scss.selected : ""
+                      } ${
+                        Object.values(station1Answers).includes(state)
+                          ? scss.used
+                          : ""
+                      }`}
                       draggable
                       onDragStart={() => handleDragStart(state)}
+                      onClick={() => handleSeaStateClick(state)}
                     >
                       🌊 {state}
                     </div>
                   ))}
                 </div>
               </div>
+
+              {selectedSeaState && (
+                <div className={scss.selectedHint}>
+                  Выбрано: <strong>{selectedSeaState}</strong>
+                  <button
+                    className={scss.cancelBtn}
+                    onClick={() => setSelectedSeaState(null)}
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
 
               <button className={scss.btn} onClick={checkStation1}>
                 Проверить ответ
@@ -352,7 +393,8 @@ const Home: FC = () => {
                 Станция 4: «Суд над старухой»
               </h2>
               <p className={scss.instruction}>
-                Распределите аргументы: обвинение или защита?
+                Нажмите на кнопки ⚖️ (обвинение) или 🛡️ (защита) под каждым
+                аргументом
               </p>
 
               <div className={scss.court}>
@@ -369,7 +411,9 @@ const Home: FC = () => {
                         </div>
                       ))}
                     {station4Answers.accusation.length === 0 && (
-                      <p className={scss.emptyZone}>Нажмите на аргумент ниже</p>
+                      <p className={scss.emptyZone}>
+                        Нажмите ⚖️ под аргументом
+                      </p>
                     )}
                   </div>
                 </div>
@@ -385,7 +429,9 @@ const Home: FC = () => {
                         </div>
                       ))}
                     {station4Answers.defense.length === 0 && (
-                      <p className={scss.emptyZone}>Нажмите на аргумент ниже</p>
+                      <p className={scss.emptyZone}>
+                        Нажмите 🛡️ под аргументом
+                      </p>
                     )}
                   </div>
                 </div>
@@ -394,7 +440,7 @@ const Home: FC = () => {
               <div className={scss.argumentsList}>
                 {station4Arguments.map((arg) => (
                   <div key={arg.id} className={scss.argumentButtons}>
-                    <button
+                    <div
                       className={`${scss.argumentBtn} ${
                         station4Answers.accusation.includes(arg.id)
                           ? scss.inAccusation
@@ -402,24 +448,26 @@ const Home: FC = () => {
                             ? scss.inDefense
                             : ""
                       }`}
-                      onClick={() =>
-                        station4Answers.accusation.includes(arg.id) ||
-                        station4Answers.defense.includes(arg.id)
-                          ? null
-                          : null
-                      }
                     >
                       {arg.text}
-                    </button>
+                    </div>
                     <div className={scss.argBtnGroup}>
                       <button
-                        className={scss.smallBtn}
+                        className={`${scss.smallBtn} ${
+                          station4Answers.accusation.includes(arg.id)
+                            ? scss.active
+                            : ""
+                        }`}
                         onClick={() => handleArgument(arg, "accusation")}
                       >
                         ⚖️
                       </button>
                       <button
-                        className={scss.smallBtn}
+                        className={`${scss.smallBtn} ${
+                          station4Answers.defense.includes(arg.id)
+                            ? scss.active
+                            : ""
+                        }`}
                         onClick={() => handleArgument(arg, "defense")}
                       >
                         🛡️
@@ -501,6 +549,7 @@ const Home: FC = () => {
                     setStation3Answers({});
                     setStation4Answers({ accusation: [], defense: [] });
                     setStation5Answer("");
+                    setSelectedSeaState(null);
                   }}
                 >
                   Пройти квест заново
